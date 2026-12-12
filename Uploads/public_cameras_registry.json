@@ -1,0 +1,82 @@
+{
+  "description": "Real public video datasets & live camera stream templates for Google Colab Computer Vision experiments.",
+  "real_public_video_datasets": [
+    {
+      "id": "opencv_vtest",
+      "name": "OpenCV Pedestrian Surveillance (vtest.avi)",
+      "type": "real_video_url",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/vtest.avi",
+      "use_cases": [
+        "Background Subtraction",
+        "Optical Flow",
+        "Multi-Object Tracking",
+        "Line Crossing Counter"
+      ]
+    },
+    {
+      "id": "opencv_traffic",
+      "name": "OpenCV Highway Traffic (slow_traffic_small.mp4)",
+      "type": "real_video_url",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/slow_traffic_small.mp4",
+      "use_cases": [
+        "Optical Flow",
+        "Speed Estimation",
+        "SORT Tracking",
+        "Video Stabilization"
+      ]
+    },
+    {
+      "id": "opencv_stereo_aloe",
+      "name": "Middlebury Real Stereo Pair (Aloe)",
+      "type": "real_stereo_urls",
+      "left_url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/aloeL.jpg",
+      "right_url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/aloeR.jpg",
+      "use_cases": [
+        "Fundamental Matrix",
+        "SGBM Disparity",
+        "3D Point Cloud"
+      ]
+    },
+    {
+      "id": "opencv_stereo_tsukuba",
+      "name": "Tsukuba Real Stereo Benchmark",
+      "type": "real_stereo_urls",
+      "left_url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/tsukuba_l.png",
+      "right_url": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/tsukuba_r.png",
+      "use_cases": [
+        "Block Matching",
+        "SGBM",
+        "Left-Right Consistency"
+      ]
+    }
+  ],
+  "public_live_camera_protocols": [
+    {
+      "id": "youtube_live_traffic",
+      "name": "YouTube Live 24/7 Public City / Traffic Webcams (via yt-dlp)",
+      "protocol": "HLS (.m3u8) resolved dynamically via yt-dlp",
+      "colab_command": "pip install -q yt-dlp && yt-dlp -g -f 'best[height<=720]' <YOUTUBE_LIVE_URL>",
+      "notes": "Works reliably in Google Colab for live city crossings (e.g., Tokyo Shibuya, Times Square, highway traffic cams)."
+    },
+    {
+      "id": "public_mjpeg_http",
+      "name": "Public HTTP MJPEG Surveillance Cameras",
+      "protocol": "HTTP multipart/x-mixed-replace (MJPEG)",
+      "url_pattern": "http://<public-camera-host>/mjpg/video.mjpg",
+      "notes": "Directly readable by cv2.VideoCapture(url) using ThreadedStreamReader."
+    },
+    {
+      "id": "public_rtsp_hls",
+      "name": "RTSP / HLS IP Surveillance Cameras",
+      "protocol": "RTSP (TCP) / HLS (.m3u8)",
+      "url_pattern": "rtsp://<host>:554/stream1 or https://<host>/live/index.m3u8",
+      "notes": "Use cv2.VideoCapture(url, cv2.CAP_FFMPEG) with CAP_PROP_BUFFERSIZE=1."
+    },
+    {
+      "id": "colab_browser_webcam",
+      "name": "Google Colab Client Live Webcam (JS Bridge)",
+      "protocol": "WebRTC getUserMedia -> Base64 -> OpenCV",
+      "notes": "Captures live frames from the user's laptop/phone camera directly inside Google Colab."
+    }
+  ]
+}

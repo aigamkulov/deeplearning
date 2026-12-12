@@ -1,0 +1,14 @@
+{
+  "model": "yolov8n.pt",
+  "conf": 0.3,
+  "imgsz": 640,
+  "tracker": "bytetrack.yaml",
+  "min_track_frames": 3,
+  "emotion_interval": 10,
+  "ema_alpha": 0.6,
+  "alert_conf": 0.65,
+  "interaction_px": 150,
+  "max_frames": 0,
+  "clip_model": "openai/clip-vit-base-patch32",
+  "ffmpeg_crf": 23
+}

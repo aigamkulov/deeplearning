@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+Output_Video/
+Output_Optika/
+Output_M1/
+Output_M2/
+Output_DL/
+Video/
+*.pt
